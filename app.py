@@ -51,244 +51,323 @@ def get_logo_html(width_px=210):
             b64 = base64.b64encode(f.read()).decode()
         return f'<img src="data:image/{mime};base64,{b64}" style="width:{width_px}px; height:auto; object-fit:contain;" alt="IRC Logo"/>'
 
-    return """
-    <div style="display:flex; align-items:center; gap:12px;">
-        <svg width="56" height="56" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="60" cy="60" r="54" fill="#FFFFFF" stroke="#0B5394" stroke-width="6"/>
-            <circle cx="42" cy="46" r="11" fill="none" stroke="#1565C0" stroke-width="6"/>
-            <line x1="42" y1="57" x2="36" y2="76" stroke="#1565C0" stroke-width="7" stroke-linecap="round"/>
-            <text x="53" y="75" font-family="Arial, sans-serif" font-weight="900" font-size="34" fill="#54B435">RC</text>
-            <text x="60" y="92" font-family="Arial, sans-serif" font-weight="700" font-size="7.5" fill="#1E293B" text-anchor="middle">INNOVATIVE RESEARCH</text>
-        </svg>
-        <div style="line-height:1.15;">
-            <div style="font-size:1.1rem; font-weight:800; color:#0F172A;">INNOVATIVE</div>
-            <div style="font-size:0.8rem; font-weight:700; color:#0B5394;">RESEARCH CENTER</div>
-        </div>
-    </div>
-    """
+    scale = max(0.6, min(1.6, width_px / 210.0))
+    svg_px = int(56 * scale)
+    return (
+        '<div style="display:flex; align-items:center; gap:12px;">'
+        f'<svg width="{svg_px}" height="{svg_px}" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">'
+        '<circle cx="60" cy="60" r="54" fill="#FFFFFF" stroke="#0B5394" stroke-width="6"/>'
+        '<circle cx="42" cy="46" r="11" fill="none" stroke="#1565C0" stroke-width="6"/>'
+        '<line x1="42" y1="57" x2="36" y2="76" stroke="#1565C0" stroke-width="7" stroke-linecap="round"/>'
+        '<text x="53" y="75" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="34" fill="#54B435">RC</text>'
+        '</svg>'
+        '<div style="line-height:1.2;">'
+        f'<div style="font-size:{0.95 * scale:.2f}rem; font-weight:800; letter-spacing:0.01em; color:#0F172A;">INNOVATIVE</div>'
+        f'<div style="font-size:{0.72 * scale:.2f}rem; font-weight:700; letter-spacing:0.08em; color:#0B5394;">RESEARCH CENTER</div>'
+        '</div></div>'
+    )
+
 
 # ================= HIGH-CONTRAST ENTERPRISE LIGHT CSS =================
 st.markdown("""
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
 
-    html, body, [class*="css"] {
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-        color: #0F172A;
-    }
+:root {
+    --irc-navy: #0B5394;
+    --irc-blue: #1565C0;
+    --irc-green: #15803D;
+    --irc-ink: #0F172A;
+    --irc-muted: #475569;
+    --irc-line: #D8DFE8;
+    --irc-surface: #FFFFFF;
+    --irc-canvas: #F3F6FA;
+}
 
-    .stApp {
-        background-color: #F1F5F9;
-        color: #0F172A;
-    }
+html, body, .stApp {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+/* never touch the Material icon font (otherwise icon names show up as text) */
+[data-testid="stIconMaterial"], .material-symbols-rounded, [class*="material-symbols"] {
+    font-family: 'Material Symbols Rounded' !important;
+}
 
-    header[data-testid="stHeader"] {
-        background: transparent;
-        height: 0px;
-    }
-    .stDeployButton, #MainMenu, footer {
-        display: none !important;
-    }
+/* Force the light, high-contrast palette even if the viewer's Streamlit theme is dark */
+.stApp, body {
+    background-color: var(--irc-canvas) !important;
+    color: var(--irc-ink) !important;
+}
+.stApp p, .stApp li, .stApp label, .stApp span, .stApp div,
+.stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp h5, .stApp h6 {
+    color: var(--irc-ink);
+}
+[data-testid="stMarkdownContainer"] p { color: var(--irc-ink); }
 
-    .block-container {
-        padding-top: 1.4rem !important;
-        padding-bottom: 2rem !important;
-        max-width: 1420px;
-    }
+header[data-testid="stHeader"] { background: transparent; height: 0px; }
+.stDeployButton, #MainMenu, footer { display: none !important; }
 
-    section[data-testid="stSidebar"] {
-        background-color: #FFFFFF !important;
-        border-right: 1px solid #CBD5E1 !important;
-    }
-    section[data-testid="stSidebar"] * {
-        color: #0F172A !important;
-    }
+.block-container {
+    padding-top: 1.2rem !important;
+    padding-bottom: 2.5rem !important;
+    max-width: 1440px;
+}
 
-    .hero-card {
-        background: #FFFFFF;
-        border: 1px solid #CBD5E1;
-        border-top: 5px solid #0B5394;
-        border-radius: 14px;
-        padding: 1.35rem 2rem;
-        margin-bottom: 1.2rem;
-        box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 1rem;
-    }
-    .hero-left h1 {
-        margin: 0;
-        font-size: 1.7rem;
-        font-weight: 800;
-        color: #0F172A !important;
-    }
-    .hero-left h1 span {
-        color: #0B5394 !important;
-    }
-    .hero-left p {
-        margin: 4px 0 0 0;
-        color: #334155 !important;
-        font-size: 0.9rem;
-        font-weight: 500;
-    }
-    .hero-pills {
-        display: flex;
-        gap: 8px;
-        margin-top: 10px;
-        flex-wrap: wrap;
-    }
-    .pill-blue {
-        background: #EFF6FF;
-        color: #0B5394 !important;
-        border: 1px solid #93C5FD;
-        padding: 3px 10px;
-        border-radius: 6px;
-        font-size: 0.75rem;
-        font-weight: 700;
-    }
-    .pill-green {
-        background: #F0FDF4;
-        color: #15803D !important;
-        border: 1px solid #86EFAC;
-        padding: 3px 10px;
-        border-radius: 6px;
-        font-size: 0.75rem;
-        font-weight: 700;
-    }
+/* ---------- Sidebar ---------- */
+section[data-testid="stSidebar"] {
+    background-color: var(--irc-surface) !important;
+    border-right: 1px solid var(--irc-line) !important;
+}
+section[data-testid="stSidebar"] * { color: var(--irc-ink) !important; }
+section[data-testid="stSidebar"] h4 {
+    font-size: 0.82rem !important;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--irc-muted) !important;
+    font-weight: 700 !important;
+    margin-bottom: 0.4rem;
+}
+section[data-testid="stSidebar"] hr { margin: 0.9rem 0; border-color: var(--irc-line); }
 
-    .stTabs [data-baseweb="tab-list"] {
-        background-color: #FFFFFF !important;
-        padding: 8px;
-        border-radius: 12px;
-        border: 1px solid #CBD5E1;
-        gap: 6px;
-        margin-bottom: 1rem;
-        flex-wrap: wrap;
-    }
-    .stTabs [data-baseweb="tab"] {
-        height: 42px;
-        padding: 0 16px;
-        border-radius: 8px;
-        background-color: #F8FAFC !important;
-        color: #1E293B !important;
-        font-weight: 700 !important;
-        font-size: 0.86rem;
-        border: 1px solid #E2E8F0;
-    }
-    .stTabs [data-baseweb="tab"] p {
-        color: #1E293B !important;
-        font-weight: 700 !important;
-    }
-    .stTabs [aria-selected="true"] {
-        background: linear-gradient(135deg, #0B5394 0%, #1565C0 100%) !important;
-        border-color: #0B5394 !important;
-    }
-    .stTabs [aria-selected="true"] p {
-        color: #FFFFFF !important;
-    }
+/* ---------- Hero header ---------- */
+.hero-card {
+    background: linear-gradient(135deg, #FFFFFF 0%, #F7FAFF 100%);
+    border: 1px solid var(--irc-line);
+    border-top: 4px solid var(--irc-navy);
+    border-radius: 16px;
+    padding: 1.4rem 1.9rem;
+    margin-bottom: 1.1rem;
+    box-shadow: 0 6px 22px rgba(15, 23, 42, 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+}
+.hero-left { flex: 1 1 520px; min-width: 300px; }
+.hero-left h1 {
+    margin: 0;
+    font-size: 1.72rem;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--irc-ink) !important;
+}
+.hero-left h1 span { color: var(--irc-navy) !important; }
+.hero-left p {
+    margin: 6px 0 0 0;
+    color: var(--irc-muted) !important;
+    font-size: 0.92rem;
+    font-weight: 500;
+    max-width: 68ch;
+}
+.hero-pills { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.pill-blue, .pill-green {
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+}
+.pill-blue { background: #EFF6FF; color: var(--irc-navy) !important; border: 1px solid #BFDBFE; }
+.pill-green { background: #F0FDF4; color: var(--irc-green) !important; border: 1px solid #BBF7D0; }
+.hero-logo { flex: 0 0 auto; display: flex; align-items: center; }
 
-    .stRadio label, .stRadio div[role="radiogroup"] label, .stCheckbox label {
-        color: #0F172A !important;
-        font-weight: 600 !important;
-    }
+/* ---------- Tabs (works on current and legacy Streamlit DOM) ---------- */
+.stTabs [role="tablist"] {
+    background-color: var(--irc-surface) !important;
+    padding: 7px;
+    border-radius: 14px;
+    border: 1px solid var(--irc-line);
+    gap: 6px;
+    margin-bottom: 1.1rem;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    overflow-x: auto;
+}
+.stTabs [data-testid="stTab"],
+.stTabs [data-baseweb="tab"] {
+    height: 42px;
+    display: flex;
+    align-items: center;
+    padding: 0 15px !important;
+    border-radius: 9px;
+    background-color: #F1F5F9 !important;
+    border: 1px solid #E2E8F0;
+    opacity: 1 !important;
+    transition: background-color .15s ease, border-color .15s ease;
+}
+.stTabs [data-testid="stTab"] p,
+.stTabs [data-baseweb="tab"] p,
+.stTabs [data-testid="stTab"] [data-testid="stMarkdownContainer"] p {
+    color: #1E293B !important;
+    font-weight: 600 !important;
+    font-size: 0.85rem !important;
+    opacity: 1 !important;
+    margin: 0 !important;
+    white-space: nowrap;
+}
+.stTabs [data-testid="stTab"]:hover,
+.stTabs [data-baseweb="tab"]:hover {
+    background-color: #E2EDF9 !important;
+    border-color: #BFDBFE;
+}
+.stTabs [aria-selected="true"] {
+    background: linear-gradient(135deg, var(--irc-navy) 0%, var(--irc-blue) 100%) !important;
+    border-color: var(--irc-navy) !important;
+    box-shadow: 0 3px 10px rgba(11, 83, 148, 0.25);
+}
+.stTabs [aria-selected="true"] p,
+.stTabs [aria-selected="true"] [data-testid="stMarkdownContainer"] p { color: #FFFFFF !important; }
+.stTabs .react-aria-SelectionIndicator,
+.stTabs [data-baseweb="tab-highlight"],
+.stTabs [data-baseweb="tab-border"] { display: none !important; }
+.stTabs [data-testid="stTabPanel"] { padding-top: 0.2rem; }
 
-    [data-testid="stFileUploader"] section {
-        background-color: #F8FAFC !important;
-        border: 1.5px dashed #94A3B8 !important;
-        border-radius: 10px !important;
-    }
-    [data-testid="stFileUploader"] section * {
-        color: #0F172A !important;
-    }
-    [data-testid="stFileUploader"] button {
-        background-color: #FFFFFF !important;
-        color: #0B5394 !important;
-        border: 1px solid #0B5394 !important;
-        font-weight: 600 !important;
-    }
+/* ---------- Cards ---------- */
+.section-card {
+    background: var(--irc-surface);
+    border: 1px solid var(--irc-line);
+    border-left: 4px solid var(--irc-navy);
+    border-radius: 12px;
+    padding: 1.1rem 1.4rem;
+    margin-bottom: 1.1rem;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+.card-header {
+    font-size: 1.02rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--irc-ink) !important;
+    margin-bottom: 0.3rem;
+}
+.card-desc {
+    font-size: 0.88rem;
+    color: var(--irc-muted) !important;
+    line-height: 1.55;
+}
+.card-desc b, .card-desc strong { color: var(--irc-ink) !important; }
 
-    .section-card {
-        background: #FFFFFF;
-        border: 1px solid #CBD5E1;
-        border-radius: 12px;
-        padding: 1.25rem 1.55rem;
-        margin-bottom: 1rem;
-        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
-    }
-    .card-header {
-        font-size: 1.05rem;
-        font-weight: 700;
-        color: #0F172A !important;
-        margin-bottom: 0.3rem;
-    }
-    .card-desc {
-        font-size: 0.87rem;
-        color: #334155 !important;
-        line-height: 1.5;
-    }
+.sidebar-spec {
+    background: #F8FAFC;
+    border: 1px solid var(--irc-line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 0.8rem;
+    color: #1E293B !important;
+    line-height: 1.6;
+}
 
-    textarea, input[type="text"] {
-        font-family: 'JetBrains Mono', monospace !important;
-        font-size: 0.85rem !important;
-        background-color: #FFFFFF !important;
-        color: #0F172A !important;
-        border: 1px solid #94A3B8 !important;
-        border-radius: 8px !important;
-    }
+/* ---------- Form controls ---------- */
+.stRadio label, .stRadio div[role="radiogroup"] label,
+.stCheckbox label, [data-testid="stWidgetLabel"] p {
+    color: var(--irc-ink) !important;
+    font-weight: 600 !important;
+}
+[data-testid="stWidgetLabel"] p { font-size: 0.86rem !important; }
 
-    div[data-testid="metric-container"] {
-        background-color: #FFFFFF;
-        border: 1px solid #CBD5E1;
-        border-left: 4px solid #0B5394;
-        padding: 14px 18px;
-        border-radius: 10px;
-    }
-    div[data-testid="metric-container"] label {
-        color: #334155 !important;
-        font-size: 0.8rem !important;
-        font-weight: 700 !important;
-    }
-    div[data-testid="metric-container"] div[data-testid="stMetricValue"] {
-        color: #0F172A !important;
-        font-weight: 800 !important;
-    }
+textarea, input[type="text"], input[type="number"] {
+    font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+    font-size: 0.85rem !important;
+    background-color: var(--irc-surface) !important;
+    color: var(--irc-ink) !important;
+    border-radius: 8px !important;
+}
+[data-baseweb="input"], [data-baseweb="textarea"], [data-baseweb="select"] > div {
+    border: 1px solid #94A3B8 !important;
+    border-radius: 8px !important;
+    background-color: var(--irc-surface) !important;
+}
+[data-baseweb="select"] * { color: var(--irc-ink) !important; }
 
-    .stButton > button[kind="primary"] {
-        background: linear-gradient(135deg, #0B5394 0%, #1976D2 100%);
-        border: none;
-        color: #FFFFFF !important;
-        font-weight: 600;
-        font-size: 0.9rem;
-        padding: 0.65rem 1.5rem;
-        border-radius: 8px;
-        box-shadow: 0 4px 12px rgba(11, 83, 148, 0.22);
-    }
-    .stButton > button[kind="primary"] * {
-        color: #FFFFFF !important;
-    }
+[data-testid="stFileUploader"] section {
+    background-color: #F8FAFC !important;
+    border: 1.5px dashed #94A3B8 !important;
+    border-radius: 10px !important;
+}
+[data-testid="stFileUploader"] section * { color: var(--irc-ink) !important; }
+[data-testid="stFileUploader"] button {
+    background-color: var(--irc-surface) !important;
+    color: var(--irc-navy) !important;
+    border: 1px solid var(--irc-navy) !important;
+    font-weight: 600 !important;
+}
 
-    .sidebar-spec {
-        background: #F8FAFC;
-        border: 1px solid #CBD5E1;
-        border-radius: 10px;
-        padding: 12px 14px;
-        font-size: 0.82rem;
-        color: #1E293B !important;
-        line-height: 1.55;
-    }
+/* ---------- Buttons ---------- */
+.stButton > button, .stDownloadButton > button {
+    border-radius: 9px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 0.55rem 1.2rem;
+    border: 1px solid #CBD5E1;
+    background: var(--irc-surface);
+    color: var(--irc-ink) !important;
+    transition: all .15s ease;
+}
+.stButton > button:hover, .stDownloadButton > button:hover {
+    border-color: var(--irc-navy);
+    color: var(--irc-navy) !important;
+}
+.stButton > button[kind="primary"], .stFormSubmitButton > button[kind="primary"] {
+    background: linear-gradient(135deg, var(--irc-navy) 0%, #1976D2 100%);
+    border: none;
+    color: #FFFFFF !important;
+    padding: 0.62rem 1.5rem;
+    box-shadow: 0 4px 12px rgba(11, 83, 148, 0.22);
+}
+.stButton > button[kind="primary"] *, .stFormSubmitButton > button[kind="primary"] * { color: #FFFFFF !important; }
+.stButton > button[kind="primary"]:hover { filter: brightness(1.07); color: #FFFFFF !important; }
 
-    .irc-footer {
-        margin-top: 2.5rem;
-        padding: 1.1rem;
-        background: #FFFFFF;
-        border: 1px solid #CBD5E1;
-        border-radius: 10px;
-        text-align: center;
-        color: #334155 !important;
-        font-size: 0.84rem;
-    }
+/* ---------- Metrics, tables, expanders, alerts ---------- */
+div[data-testid="stMetric"], div[data-testid="metric-container"] {
+    background-color: var(--irc-surface);
+    border: 1px solid var(--irc-line);
+    border-left: 4px solid var(--irc-navy);
+    padding: 12px 16px;
+    border-radius: 10px;
+}
+div[data-testid="stMetric"] label, div[data-testid="metric-container"] label {
+    color: var(--irc-muted) !important;
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
+}
+div[data-testid="stMetricValue"] { color: var(--irc-ink) !important; font-weight: 700 !important; }
+
+[data-testid="stDataFrame"], [data-testid="stTable"] {
+    border: 1px solid var(--irc-line);
+    border-radius: 10px;
+    overflow: hidden;
+}
+[data-testid="stExpander"] details {
+    background: var(--irc-surface);
+    border: 1px solid var(--irc-line) !important;
+    border-radius: 10px !important;
+}
+[data-testid="stExpander"] summary p { font-weight: 600 !important; color: var(--irc-ink) !important; }
+
+[data-testid="stAlert"] { border-radius: 10px; }
+[data-testid="stAlert"] p { color: #0F172A !important; }
+
+.stProgress > div > div > div > div { background: linear-gradient(90deg, var(--irc-navy), var(--irc-blue)); }
+
+hr { border-color: var(--irc-line); }
+
+.irc-footer {
+    margin-top: 2.5rem;
+    padding: 1.05rem;
+    background: var(--irc-surface);
+    border: 1px solid var(--irc-line);
+    border-radius: 12px;
+    text-align: center;
+    color: var(--irc-muted) !important;
+    font-size: 0.82rem;
+}
+.irc-footer strong { color: var(--irc-ink) !important; }
+
+@media (max-width: 900px) {
+    .hero-card { padding: 1.1rem 1.2rem; }
+    .hero-left h1 { font-size: 1.4rem; }
+    .hero-logo { display: none; }
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -2058,44 +2137,42 @@ with st.sidebar:
     st.markdown("---")
     st.markdown("#### 📋 Integrated Modules")
     st.markdown("""
-    <div class="sidebar-spec">
-        <strong>1. SMILES-to-3D:</strong> RDKit ETKDGv3 + MMFF94s/UFF<br>
-        <strong>2. PubChem 3D:</strong> Strict 3D SDF via PUG REST API<br>
-        <strong>3. Lipinski Ro5:</strong> MW, LogP, HBD, HBA + Excel<br>
-        <strong>4. Plant Ligands:</strong> IMPPAT Plant → Excel (7 cols) & SDF<br>
-        <strong>5. Generative Design:</strong> SyntheMol MCTS over REAL reactions<br>
-        <strong>6. Hit Triage:</strong> Novelty → Score → Diversity selection
-    </div>
+<div class="sidebar-spec">
+<strong>1. SMILES-to-3D:</strong> RDKit ETKDGv3 + MMFF94s/UFF<br>
+<strong>2. PubChem 3D:</strong> Strict 3D SDF via PUG REST API<br>
+<strong>3. Lipinski Ro5:</strong> MW, LogP, HBD, HBA + Excel<br>
+<strong>4. Plant Ligands:</strong> IMPPAT Plant → Excel (7 cols) & SDF<br>
+<strong>5. Generative Design:</strong> SyntheMol MCTS over REAL reactions<br>
+<strong>6. Hit Triage:</strong> Novelty → Score → Diversity selection
+</div>
     """, unsafe_allow_html=True)
 
 # ================= TOP EXECUTIVE HERO HEADER =================
 st.markdown(f"""
 <div class="hero-card">
-    <div class="hero-left">
-        <h1>IRC <span>Chem3D</span> Studio</h1>
-        <p>Integrated Cheminformatics Suite: 3D Conformer Generation, PubChem Retrieval, Lipinski Ro5, Plant Ligand Extraction & SyntheMol-style Generative Design</p>
-        <div class="hero-pills">
-            <span class="pill-blue">RDKit ETKDGv3 + MMFF94s</span>
-            <span class="pill-blue">PubChem PUG REST API</span>
-            <span class="pill-green">IMPPAT Plant → Excel & SDF</span>
-            <span class="pill-green">Lipinski Ro5 Compliant</span>
-            <span class="pill-blue">SyntheMol MCTS Generative Design</span>
-        </div>
-    </div>
-    <div>
-        {get_logo_html(width_px=200)}
-    </div>
+<div class="hero-left">
+<h1>IRC <span>Chem3D</span> Studio</h1>
+<p>Integrated cheminformatics suite for 3D conformer generation, PubChem retrieval, Lipinski Ro5 screening, plant ligand extraction and SyntheMol-style generative design.</p>
+<div class="hero-pills">
+<span class="pill-blue">RDKit ETKDGv3 + MMFF94s</span>
+<span class="pill-blue">PubChem PUG REST</span>
+<span class="pill-green">IMPPAT &rarr; Excel &amp; SDF</span>
+<span class="pill-green">Lipinski Ro5</span>
+<span class="pill-blue">SyntheMol MCTS</span>
+</div>
+</div>
+<div class="hero-logo">{get_logo_html(width_px=190)}</div>
 </div>
 """, unsafe_allow_html=True)
 
 # ================= SIX INTEGRATED MODULES =================
 mod1, mod2, mod3, mod4, mod5, mod6 = st.tabs([
-    "🧬  1. SMILES-to-3D Generator",
-    "🌐  2. PubChem 3D Downloader",
-    "💊  3. Lipinski Rule of Five",
-    "🌿  4. Plant Ligand Extraction (IMPPAT → Excel & SDF)",
-    "⚗️  5. Generative Design (SyntheMol)",
-    "🧹  6. Novelty & Diversity Filter"
+    "🧬  1. SMILES → 3D",
+    "🌐  2. PubChem 3D",
+    "💊  3. Lipinski Ro5",
+    "🌿  4. Plant Ligands",
+    "⚗️  5. Generative Design",
+    "🧹  6. Novelty & Diversity"
 ])
 
 # ==============================================================================
@@ -2103,10 +2180,10 @@ mod1, mod2, mod3, mod4, mod5, mod6 = st.tabs([
 # ==============================================================================
 with mod1:
     st.markdown("""
-    <div class="section-card">
-        <div class="card-header">🧬 De Novo 3D Conformer Generation & Force-Field Optimization</div>
-        <div class="card-desc">Generates 3D molecular structures locally from single or bulk SMILES (text input or CSV upload) using RDKit <b>ETKDGv3</b> and <b>MMFF94s</b>/<b>UFF</b> optimization.</div>
-    </div>
+<div class="section-card">
+<div class="card-header">🧬 De Novo 3D Conformer Generation & Force-Field Optimization</div>
+<div class="card-desc">Generates 3D molecular structures locally from single or bulk SMILES (text input or CSV upload) using RDKit <b>ETKDGv3</b> and <b>MMFF94s</b>/<b>UFF</b> optimization.</div>
+</div>
     """, unsafe_allow_html=True)
 
     m1_input_type = st.radio("Select Input Source:", ["Paste SMILES (Single or Bulk Lines)", "Upload CSV Dataset (500 – 5,000+ Records)"], horizontal=True, key="rad_m1")
@@ -2195,10 +2272,10 @@ with mod1:
 # ==============================================================================
 with mod2:
     st.markdown("""
-    <div class="section-card">
-        <div class="card-header">🌐 PubChem 3D Conformer Database Retriever</div>
-        <div class="card-desc">Retrieves pre-computed <b>3D SDF</b> files from PubChem via PUG REST API using CIDs or SMILES. Never falls back to 2D structures when 3D data is unavailable.</div>
-    </div>
+<div class="section-card">
+<div class="card-header">🌐 PubChem 3D Conformer Database Retriever</div>
+<div class="card-desc">Retrieves pre-computed <b>3D SDF</b> files from PubChem via PUG REST API using CIDs or SMILES. Never falls back to 2D structures when 3D data is unavailable.</div>
+</div>
     """, unsafe_allow_html=True)
 
     m2_input_type = st.radio("Select Query Input:", ["Direct Text Entry (CIDs or SMILES)", "Upload CSV File (CIDs or SMILES)"], horizontal=True, key="rad_m2")
@@ -2259,10 +2336,10 @@ with mod2:
 # ==============================================================================
 with mod3:
     st.markdown("""
-    <div class="section-card">
-        <div class="card-header">💊 Lipinski Rule of Five Drug-Likeness Analyzer</div>
-        <div class="card-desc">Calculates <b>Molecular Weight (≤500)</b>, <b>LogP (≤5)</b>, <b>HBD (≤5)</b>, and <b>HBA (≤10)</b>, identifies violations, and exports to <b>CSV</b> or <b>Excel (.xlsx)</b>.</div>
-    </div>
+<div class="section-card">
+<div class="card-header">💊 Lipinski Rule of Five Drug-Likeness Analyzer</div>
+<div class="card-desc">Calculates <b>Molecular Weight (≤500)</b>, <b>LogP (≤5)</b>, <b>HBD (≤5)</b>, and <b>HBA (≤10)</b>, identifies violations, and exports to <b>CSV</b> or <b>Excel (.xlsx)</b>.</div>
+</div>
     """, unsafe_allow_html=True)
 
     m3_input_type = st.radio("Select Input Source:", ["Paste SMILES (Single or Bulk)", "Upload CSV Dataset"], horizontal=True, key="rad_m3")
@@ -2303,20 +2380,20 @@ with mod3:
 # ==============================================================================
 with mod4:
     st.markdown("""
-    <div class="section-card">
-        <div class="card-header">🌿 Plant Ligand Extractor (IMPPAT) — Plant → Excel + SDF</div>
-        <div class="card-desc">The compound list (plant part, IMPPAT ID, name, reference) comes from <b>IMPPAT</b>, read in <b>your own browser</b> with the IMPPAT bookmark. Every structure is then <b>checked</b>: RDKit reads the SMILES and its InChIKey is compared with IMPPAT's InChIKey, the CID is confirmed on <b>PubChem</b> by the exact InChIKey, and every SDF is compared with the SMILES. Rows that need a human look are marked <b>CHECK</b> (yellow in Excel). Excel columns: <code>Plant name</code>, <code>Plant part</code>, <code>IMPPAT ID</code>, <code>Phytochemical name</code>, <code>CID</code>, <code>SMILES</code>, <code>Reference</code>, plus a <i>Quality check</i> sheet.</div>
-    </div>
+<div class="section-card">
+<div class="card-header">🌿 Plant Ligand Extractor (IMPPAT) — Plant → Excel + SDF</div>
+<div class="card-desc">The compound list (plant part, IMPPAT ID, name, reference) comes from <b>IMPPAT</b>, read in <b>your own browser</b> with the IMPPAT bookmark. Every structure is then <b>checked</b>: RDKit reads the SMILES and its InChIKey is compared with IMPPAT's InChIKey, the CID is confirmed on <b>PubChem</b> by the exact InChIKey, and every SDF is compared with the SMILES. Rows that need a human look are marked <b>CHECK</b> (yellow in Excel). Excel columns: <code>Plant name</code>, <code>Plant part</code>, <code>IMPPAT ID</code>, <code>Phytochemical name</code>, <code>CID</code>, <code>SMILES</code>, <code>Reference</code>, plus a <i>Quality check</i> sheet.</div>
+</div>
     """, unsafe_allow_html=True)
 
     o1, o2, o3, o4 = st.columns(4)
     opt_details = o1.checkbox("Get CID + SMILES", value=True)
-    opt_pubchem = o2.checkbox("Use PubChem (check + fill gaps)", value=True, help="Confirms each CID on PubChem by the exact InChIKey of the SMILES, fills missing CIDs the same way, and gets 3D SDF files. Only when a compound has no structure at all is it looked up by name, and then it is marked CHECK.")
+    opt_pubchem = o2.checkbox("PubChem check + fill", value=True, help="Confirms each CID on PubChem by the exact InChIKey of the SMILES, fills missing CIDs the same way, and gets 3D SDF files. Only when a compound has no structure at all is it looked up by name, and then it is marked CHECK.")
     opt_sdf = o3.checkbox("Download SDF files", value=True)
     opt_2d = o4.checkbox("Use 2D SDF if no 3D", value=False, help="2D files are flat and not ready for docking.")
     o5, o6 = st.columns(2)
-    opt_verify = o5.checkbox("Verify every structure (RDKit + PubChem)", value=True, help="Recommended. SMILES vs IMPPAT InChIKey, CID vs PubChem, SDF vs SMILES. Wrong SDF files are not used.")
-    opt_rdkit3d = o6.checkbox("Make 3D with RDKit when no 3D file exists", value=True, help="ETKDGv3 + MMFF94s from the checked SMILES, same engine as tab 1.")
+    opt_verify = o5.checkbox("Verify every structure", value=True, help="Recommended. SMILES vs IMPPAT InChIKey, CID vs PubChem, SDF vs SMILES. Wrong SDF files are not used.")
+    opt_rdkit3d = o6.checkbox("RDKit 3D when no 3D file", value=True, help="ETKDGv3 + MMFF94s from the checked SMILES, same engine as tab 1.")
 
     m4_mode = st.radio(
         "Select Input Mode:",
@@ -2538,10 +2615,10 @@ with mod4:
 # ==============================================================================
 with mod5:
     st.markdown("""
-    <div class="section-card">
-        <div class="card-header">⚗️ Generative Design over a Combinatorial Chemical Space (SyntheMol method)</div>
-        <div class="card-desc">Builds <b>new, easy-to-synthesise</b> molecules by combining molecular building blocks with validated <b>Enamine REAL</b> reaction templates, using a <b>Monte Carlo tree search</b> guided by a molecular objective (QED, cLogP, multiparameter or similarity to a reference ligand). Every output molecule comes with its reaction and building-block IDs, so the synthesis route is known.</div>
-    </div>
+<div class="section-card">
+<div class="card-header">⚗️ Generative Design over a Combinatorial Chemical Space (SyntheMol method)</div>
+<div class="card-desc">Builds <b>new, easy-to-synthesise</b> molecules by combining molecular building blocks with validated <b>Enamine REAL</b> reaction templates, using a <b>Monte Carlo tree search</b> guided by a molecular objective (QED, cLogP, multiparameter or similarity to a reference ligand). Every output molecule comes with its reaction and building-block IDs, so the synthesis route is known.</div>
+</div>
     """, unsafe_allow_html=True)
 
     st.markdown("##### 1️⃣ Building Blocks (Reagents)")
@@ -2753,10 +2830,10 @@ with mod5:
 # ==============================================================================
 with mod6:
     st.markdown("""
-    <div class="section-card">
-        <div class="card-header">🧹 Hit Triage: Novelty → Score → Diversity (SyntheMol filtering workflow)</div>
-        <div class="card-desc">Narrows a large molecule set down to a short list exactly as in the SyntheMol papers: remove molecules too similar to known actives (<b>novelty</b>), keep the best-scoring fraction (<b>activity</b>), then cluster on Morgan fingerprints and keep the best molecule per cluster (<b>diversity</b>).</div>
-    </div>
+<div class="section-card">
+<div class="card-header">🧹 Hit Triage: Novelty → Score → Diversity (SyntheMol filtering workflow)</div>
+<div class="card-desc">Narrows a large molecule set down to a short list exactly as in the SyntheMol papers: remove molecules too similar to known actives (<b>novelty</b>), keep the best-scoring fraction (<b>activity</b>), then cluster on Morgan fingerprints and keep the best molecule per cluster (<b>diversity</b>).</div>
+</div>
     """, unsafe_allow_html=True)
 
     src_options = ["Upload CSV", "Paste SMILES"]
@@ -2882,4 +2959,4 @@ st.markdown("""
 <div class="irc-footer">
     © 2026 <strong>Innovative Research Center (IRC)</strong> — Cheminformatics & Drug Discovery Division &nbsp;|&nbsp; SMILES-to-3D • PubChem 3D • Lipinski Ro5 • Plant Ligands • Generative Design • Hit Triage
 </div>
-""", unsafe_allow_html=True)
+""", unsafe_allow_html=True)
