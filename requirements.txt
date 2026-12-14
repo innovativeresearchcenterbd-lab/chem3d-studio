@@ -1,0 +1,12 @@
+streamlit>=1.37
+pandas>=2.2
+numpy>=1.26
+rdkit>=2024.3.1
+py3Dmol>=2.1.0
+requests>=2.32
+beautifulsoup4>=4.12
+lxml>=5.2
+openpyxl>=3.1
+XlsxWriter>=3.2
+scikit-learn>=1.5
+urllib3>=2.2
